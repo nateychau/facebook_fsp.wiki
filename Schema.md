@@ -10,18 +10,35 @@
 | `created_at`      | datetime  | not null                  |
 | `updated_at`      | datetime  | not null                  | 
 
-## `friends`
+* index on `username, unique: true`
+* index on `email, unique: true`
+* index on `session_token, unique: true`
+
+## `friend_requests`
 | column name  | data type | details                                       |
 |--------------|-----------|-----------------------------------------------|
 | `id`           | integer   | not null, primary key                         |
 | `requester_id` | integer   | not null, indexed, foreign_key                         |
 | `requested_id` | integer   | not null, indexed, foreign_key, unique to requester_id |
-| `accepted`     | boolean   | not null                                      |
 | `created_at`      | datetime  | not null                  |
 | `updated_at`      | datetime  | not null                  | 
 
 * `requester_id` and `requested_id` reference the `users` table
-* When a friend request is sent out, `accepted` will be set to `false` by default to represent the pending request. If accepted, `accepted` will be changed to `true`. If declined, the row will be deleted from the table. (still deciding if this is the best way to write the table)
+* index on `requester_id`
+* index on `requested_id, unique: true (scope: requester_id)`
+
+## `friendships`
+| column name  | data type | details                                       |
+|--------------|-----------|-----------------------------------------------|
+| `id`           | integer   | not null, primary key                         |
+| `friend_a` | integer   | not null, indexed, foreign_key                         |
+| `friend_b` | integer   | not null, indexed, foreign_key, unique to `friend_a` |
+| `created_at`      | datetime  | not null                  |
+| `updated_at`      | datetime  | not null                  | 
+
+* `friend_a` and `friend_b` reference the `users` table
+* index on `friend_a`
+* index on `friend_b, unique: true (scope: friend_a)`
 
 ## `posts`
 | column name | data type | details               |
@@ -34,7 +51,8 @@
 | `updated_at`      | datetime  | not null                  | 
 
 * `author_id` and `wall_id` reference the `users` table
-* `wall_id` != `author_id` when a user posts to a friend's wall
+* index on `author_id` 
+* index on `wall_id`
 
 ## `comments`
 | column name | data type | details               |
@@ -48,6 +66,8 @@
 
 * `author_id` references the `users` table
 * `post_id` references the `posts` table
+* index on `author_id`
+* index on `post_id`
 
 ## `likes`
 | column name | data type | details               |
@@ -62,3 +82,5 @@
 * `likeable_id` will be used for a polymorphic association, and references either the `posts` or `comments` table
 * `likeable_type` will be used to determine which table `likeable_id` references
 * `user_id` references the `users` table
+* index on `likeable_id`
+* index on `likeable_type`
