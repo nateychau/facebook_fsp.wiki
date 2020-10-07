@@ -48,6 +48,7 @@
 | `id`          | integer   | not null, primary key |
 | `author_id`   | integer   | not null, indexed, foreign_key |
 | `body`        | string    | not null              |
+| `pic_url`        | string    |             |
 | `wall_id`     | integer   | not null, indexed, foreign_key |
 | `created_at`      | datetime  | not null                  |
 | `updated_at`      | datetime  | not null                  | 
