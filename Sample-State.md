@@ -11,6 +11,7 @@
         2: {
           id: 2,
           body: "Carrots for power",
+          picUrl: "orange_carrot.png",
           authorId: 1,
           wallId: 2
         }
@@ -18,16 +19,24 @@
       users: {
         1: {
           id: 1,
-          username: "Marc Thunderborg"       
+          username: "Marc Thunderborg",
+          email: "bigmarc@fb.com",
+          imgUrl: "happy_robot.png",
+          coverPhotoUrl: "lovely_yosemite.png"       
         },
         2: {
           id: 2,
           username: "Jimothy G. Buckets",
-          imgUrl: "2020_champs.png"
+          email: "jimbo@jmail.com", 
+          imgUrl: "2020_champs.png",
+          coverPhotoUrl: "larry_o_b.png"
         },
         3: {
             id: 3,
             username: "Java Script"
+            email: "jimbo@jmail.com", 
+            imgUrl: "good_coffee.png",
+            coverPhotoUrl: "neo.png"
         }
       },
       friend_requests: {
@@ -62,7 +71,8 @@
       }
     },
     ui: {
-      loading: true/false
+      loading: true/false,
+      modal: true/false
     },
     errors: {
       login: ["Incorrect email/password combination"],
