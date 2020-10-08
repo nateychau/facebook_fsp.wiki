@@ -20,23 +20,32 @@
         1: {
           id: 1,
           username: "Marc Thunderborg",
-          email: "bigmarc@fb.com",
           imgUrl: "happy_robot.png",
-          coverPhotoUrl: "lovely_yosemite.png"       
+          coverPhotoUrl: "lovely_yosemite.png",
+          bio: "I love coding",
+          birthday: "5/14/1984",
+          location: "Menlo Park, CA",
+          work: "CEO"        
         },
         2: {
           id: 2,
           username: "Jimothy G. Buckets",
-          email: "jimbo@jmail.com", 
           imgUrl: "2020_champs.png",
           coverPhotoUrl: "larry_o_b.png"
+          bio: "I love basketball",
+          birthday: "9/14/1989",
+          location: "Miami, FL",
+          work: "NBA Player"   
         },
         3: {
             id: 3,
             username: "Java Script"
-            email: "jimbo@jmail.com", 
             imgUrl: "good_coffee.png",
-            coverPhotoUrl: "neo.png"
+            coverPhotoUrl: "neo.png",
+            bio: "Ooowee",
+            birthday: "12/4/1995",
+            location: "Pittsburgh, PA",
+            work: "Lots of stuff"
         }
       },
       friend_requests: {
