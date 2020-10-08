@@ -4,10 +4,13 @@
 |-----------------|-----------|---------------------------|
 | `id`              | integer   | not null, primary key     |
 | `username`        | string    | not null, indexed, unique |
-| `email`           | string    | not null, indexed, unique | 
+| `email`           | string    | not null, indexed, unique |
+| `bio`           | string    || 
+| `birthday`           | datetime    || 
+| `location`           | string    | | 
+| `work`           | string    |  | 
+| `school`           | string    | |  
 | `password_digest` | string    | not null                  |
-| `img_url` | string    |            |
-| `cover_photo_url` | string    |            |
 | `session_token`   | string    | not null, indexed, unique |
 | `created_at`      | datetime  | not null                  |
 | `updated_at`      | datetime  | not null                  | 
@@ -34,21 +37,20 @@
 |--------------|-----------|-----------------------------------------------|
 | `id`           | integer   | not null, primary key                         |
 | `friend_a` | integer   | not null, indexed, foreign_key                         |
-| `friend_b` | integer   | not null, indexed, foreign_key, unique to `friend_a` |
+| `friend_b` | integer   | not null, indexed, foreign_key|
 | `created_at`      | datetime  | not null                  |
 | `updated_at`      | datetime  | not null                  | 
 
 * `friend_a` and `friend_b` reference the `users` table
 * index on `friend_a`
-* index on `friend_b, unique: true (scope: friend_a)`
+* index on `friend_b`
 
 ## `posts`
 | column name | data type | details               |
 |-------------|-----------|-----------------------|
 | `id`          | integer   | not null, primary key |
 | `author_id`   | integer   | not null, indexed, foreign_key |
-| `body`        | string    | not null              |
-| `pic_url`        | string    |             |
+| `body`        | string    | not null              |      |
 | `wall_id`     | integer   | not null, indexed, foreign_key |
 | `created_at`      | datetime  | not null                  |
 | `updated_at`      | datetime  | not null                  | 
