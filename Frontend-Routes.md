@@ -1,8 +1,5 @@
 ## Frontend Routes
 
 * `/`
-* `/login`
-* `/signup`
+* `/feed`
 * `/users/:userId`
-* `/posts/new`
-* `/posts/edit`
