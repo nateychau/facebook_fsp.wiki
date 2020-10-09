@@ -1,6 +1,6 @@
 # MVP List
 Facebook clone (name pending) is a social media application that allows users to share messages and pictures on their own wall. Users can view and post to other users' walls by adding them as friends. 
-### 1. New account creation, login, and guest/demo login (1 day)
+### 1. New account creation, login, and guest/demo login (2 days)
 * Users can create an account by with an email and password
 * Users can log in to their account by providing the correct credentials
 * Demo account will allow users to use the app without creating their own account
