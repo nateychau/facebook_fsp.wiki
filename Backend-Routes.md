@@ -5,6 +5,7 @@
 ### `users`
 * `GET /api/users/:id` - returns user's profile, list of friends, and posts on their wall
 * `POST /api/users` - sign up
+* `PATCH /api/users/:id` - edit user profile
 * `DELETE /api/users/:id` - delete account
 ### `session`
 * `POST /api/session` - login
